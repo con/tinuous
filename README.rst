@@ -197,10 +197,17 @@ keys:
 
             ``releases``
                 A template string that will be instantiated for each
-                (non-draft, non-prerelease) GitHub release to produce the path
-                for the directory (relative to the current working directory)
+                non-draft GitHub release (excluding prereleases by default)
+                to produce the path for the directory (relative to the current
+                working directory)
                 under which the release's assets will be saved.  If this is not
                 specified, no release assets will be downloaded.
+
+        ``include-prereleases``
+            A boolean (default false).  If true, also download assets from
+            published prereleases when ``paths.releases`` is configured.  Draft
+            releases are always skipped.  To fetch previously skipped
+            prereleases, use ``fetch --since`` to override the saved timestamp.
 
         ``workflows``
             A specification of the workflows for which to retrieve assets.

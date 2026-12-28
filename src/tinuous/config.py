@@ -74,6 +74,7 @@ class CIConfig(NoExtraModel, ABC):
 class GitHubConfig(CIConfig):
     paths: GHPathsDict = Field(default_factory=GHPathsDict)
     workflows: GHWorkflowSpec = Field(default_factory=GHWorkflowSpec)
+    include_prereleases: bool = Field(False, alias="include-prereleases")
 
     @field_validator("workflows", mode="before")
     @classmethod
@@ -100,6 +101,7 @@ class GitHubConfig(CIConfig):
             until=until,
             token=tokens["github"],
             workflow_spec=self.workflows,
+            include_prereleases=self.include_prereleases,
         )
 
 
