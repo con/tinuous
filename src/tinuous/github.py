@@ -25,6 +25,7 @@ from .util import expand_template, get_github_token, iterfiles, log, sanitize_pa
 
 class GitHubActions(CISystem):
     workflow_spec: GHWorkflowSpec
+    include_prereleases: bool = False
     hash2pr: Dict[str, str] = Field(default_factory=dict)
 
     @staticmethod
@@ -234,7 +235,7 @@ class GitHubActions(CISystem):
             if rel.draft:
                 log.info("Release %s is draft; skipping", rel.tag_name)
                 continue
-            if rel.prerelease:
+            if rel.prerelease and not self.include_prereleases:
                 log.info("Release %s is prerelease; skipping", rel.tag_name)
                 continue
             ts = rel.published_at
